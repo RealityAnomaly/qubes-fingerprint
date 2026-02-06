@@ -1,0 +1,12 @@
+[Unit]
+Description=Qubes Fingerprint D-Bus Proxy
+After=qubes-vm@sys-security.service
+Requires=qubes-vm@sys-security.service
+
+[Service]
+ExecStart=socat UNIX-LISTEN:/run/qubes/fprint-dbus.sock,mode=770,reuseaddr,fork EXEC:"qvm-run -p -u root --no-filter-escape-chars sys-security systemd-stdio-bridge"
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
